@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Daily Knowledge · ცოდნის დღიური</title>
+<meta name="theme-color" content="#0b1026" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="ცოდნის დღიური" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg0:#0b1026;
+    --glass: rgba(255,255,255,0.10);
+    --glass-strong: rgba(255,255,255,0.16);
+    --glass-border: rgba(255,255,255,0.22);
+    --glass-hi: rgba(255,255,255,0.55);
+    --text:#f4f6ff;
+    --text-dim: rgba(244,246,255,0.66);
+    --text-faint: rgba(244,246,255,0.42);
+    --accent:#7ad7ff;
+    --radius:26px;
+    --radius-sm:16px;
+    --shadow: 0 18px 50px rgba(2,6,23,0.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Noto Sans Georgian','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--text);
+    background:var(--bg0);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ---------- liquid glass animated background ---------- */
+  .bg-wrap{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+     radial-gradient(120% 120% at 10% 0%, #15224d 0%, #0b1026 45%, #060912 100%);}
+  .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.7;mix-blend-mode:screen;animation:float 22s ease-in-out infinite}
+  .orb.a{width:520px;height:520px;background:radial-gradient(circle at 30% 30%,#5f6bff,#2a1d8a);top:-120px;left:-100px;animation-delay:0s}
+  .orb.b{width:480px;height:480px;background:radial-gradient(circle at 30% 30%,#19d3da,#0a6f8f);bottom:-140px;right:-80px;animation-delay:-6s}
+  .orb.c{width:420px;height:420px;background:radial-gradient(circle at 30% 30%,#ff7ab8,#7a2d6b);top:38%;left:55%;animation-delay:-12s}
+  .orb.d{width:360px;height:360px;background:radial-gradient(circle at 30% 30%,#ffd17a,#a86a16);top:55%;left:8%;animation-delay:-3s}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.08)}66%{transform:translate(-40px,40px) scale(.95)}}
+  .grain{position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  /* ---------- glass primitive ---------- */
+  .glass{
+    background:var(--glass);
+    backdrop-filter:blur(22px) saturate(160%);
+    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow), inset 0 1px 0 var(--glass-hi);
+    position:relative;
+  }
+  .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0.18),rgba(255,255,255,0) 40%);opacity:.6}
+
+  .shell{max-width:1180px;margin:0 auto;
+    padding:calc(26px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(80px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
+
+  /* ---------- header ---------- */
+  header.topbar{
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    padding:18px 22px;margin-bottom:22px;
+  }
+  .brand{display:flex;align-items:center;gap:14px;flex:1;min-width:240px}
+  .logo{
+    width:52px;height:52px;border-radius:16px;flex:none;
+    display:grid;place-items:center;
+    background:linear-gradient(140deg,#7ad7ff,#6c5cff);
+    box-shadow:0 8px 22px rgba(108,92,255,.45), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .logo svg{width:30px;height:30px}
+  .brand h1{font-size:21px;font-weight:700;letter-spacing:.2px;line-height:1.1}
+  .brand p{font-size:12.5px;color:var(--text-dim);margin-top:3px}
+  .updated{font-size:11.5px;color:var(--text-faint);margin-top:4px;display:flex;align-items:center;gap:6px}
+  .updated .dot{width:7px;height:7px;border-radius:50%;background:#56e08f;box-shadow:0 0 8px #56e08f}
+
+  .actions{display:flex;align-items:center;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none;
+    padding:11px 15px;border-radius:14px;font-size:13.5px;font-weight:600;color:var(--text);
+    background:var(--glass-strong);border:1px solid var(--glass-border);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    transition:transform .15s ease, background .2s ease, box-shadow .2s ease;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .btn:hover{background:rgba(255,255,255,0.22);transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn svg{width:19px;height:19px}
+  .btn .lang-code{font-variant-numeric:tabular-nums;letter-spacing:.5px;min-width:30px;text-align:center}
+  .btn.icon-only{padding:11px}
+  #notesBtn .count{
+    background:#ff5d8f;color:#fff;font-size:11px;font-weight:700;border-radius:9px;
+    padding:1px 7px;min-width:18px;text-align:center;display:none}
+  #notesBtn .count.show{display:inline-block}
+
+  /* ---------- category nav ---------- */
+  nav.cats{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;margin-bottom:8px;scrollbar-width:none}
+  nav.cats::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;cursor:pointer;white-space:nowrap;
+    padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--text-dim);
+    background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:all .18s ease;
+  }
+  .chip:hover{color:var(--text);background:rgba(255,255,255,0.14)}
+  .chip.active{
+    color:#0b1026;background:linear-gradient(135deg,#bfeaff,#a9b6ff);
+    border-color:rgba(255,255,255,.5);
+    box-shadow:0 8px 20px rgba(122,215,255,.35), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+
+  /* ---------- group heading ---------- */
+  .group-head{display:flex;align-items:center;gap:12px;margin:26px 4px 14px}
+  .group-head .bar{width:5px;height:24px;border-radius:4px;background:var(--accent)}
+  .group-head h2{font-size:19px;font-weight:700}
+  .group-head .cnt{font-size:12.5px;color:var(--text-faint);margin-left:auto}
+
+  /* ---------- cards grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{
+    padding:20px 20px 16px;display:flex;flex-direction:column;gap:10px;
+    transition:transform .2s ease, box-shadow .2s ease;
+    border-radius:var(--radius);overflow:hidden;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 24px 60px rgba(2,6,23,.55), inset 0 1px 0 var(--glass-hi)}
+  .card .top{display:flex;align-items:flex-start;gap:12px}
+  .num{
+    flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    font-size:14px;font-weight:700;color:#0b1026;
+    background:linear-gradient(135deg,#bfeaff,#a9b6ff);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+  .card h3{font-size:16px;font-weight:700;line-height:1.32;letter-spacing:.1px}
+  .card .body{font-size:13.6px;line-height:1.6;color:var(--text-dim)}
+  .card .foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
+  .src{font-size:11.5px;color:var(--text-faint);text-decoration:none;display:inline-flex;align-items:center;gap:5px;margin-right:auto}
+  .src:hover{color:var(--accent)}
+  .src svg{width:13px;height:13px}
+  .cardbtn{
+    cursor:pointer;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:var(--text-dim);
+    transition:all .15s ease}
+  .cardbtn:hover{background:rgba(255,255,255,0.2);color:var(--text);transform:translateY(-1px)}
+  .cardbtn svg{width:17px;height:17px}
+  .cardbtn.fav.on{color:#ffd25e;background:rgba(255,210,94,.16);border-color:rgba(255,210,94,.4)}
+  .cardbtn.saved{color:#7ad7ff;background:rgba(122,215,255,.16);border-color:rgba(122,215,255,.4)}
+  .cat-tag{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-faint)}
+
+  /* ---------- notes drawer ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(4,7,18,.5);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.25s;z-index:40}
+  .overlay.open{opacity:1;visibility:visible}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:min(420px,92vw);z-index:50;
+    transform:translateX(102%);transition:transform .32s cubic-bezier(.4,.0,.2,1);
+    border-radius:28px 0 0 28px;display:flex;flex-direction:column;padding:0;overflow:hidden;
+  }
+  .drawer.open{transform:translateX(0)}
+  .drawer .dhead{display:flex;align-items:center;gap:12px;padding:calc(22px + env(safe-area-inset-top)) 22px 14px}
+  .drawer .dhead h2{font-size:18px;font-weight:700}
+  .drawer .dhead .x{margin-left:auto;cursor:pointer;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--glass-border);color:var(--text-dim)}
+  .drawer .dhead .x:hover{background:rgba(255,255,255,.2);color:var(--text)}
+  .tabs{display:flex;gap:8px;padding:0 22px 12px}
+  .tab{flex:1;text-align:center;cursor:pointer;padding:9px;border-radius:12px;font-size:13.5px;font-weight:600;color:var(--text-dim);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+  .tab.active{color:#0b1026;background:linear-gradient(135deg,#bfeaff,#a9b6ff)}
+  .dbody{flex:1;overflow-y:auto;padding:6px 18px 22px}
+  .dbody::-webkit-scrollbar{width:8px}.dbody::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:8px}
+  .note-input{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  .note-input textarea{
+    resize:vertical;min-height:64px;border-radius:14px;padding:12px 14px;font-family:inherit;font-size:13.5px;
+    background:rgba(255,255,255,.07);border:1px solid var(--glass-border);color:var(--text);outline:none}
+  .note-input textarea::placeholder{color:var(--text-faint)}
+  .note-input .addbtn{align-self:flex-end;background:linear-gradient(135deg,#7ad7ff,#6c5cff);color:#fff;border:none;font-weight:600}
+  .note-item,.fav-item{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;
+    padding:13px 14px;margin-bottom:10px;position:relative}
+  .note-item .ref{font-size:11px;color:var(--accent);font-weight:600;margin-bottom:5px;display:block}
+  .note-item .txt,.fav-item .txt{font-size:13.4px;line-height:1.55;color:var(--text);padding-right:26px;white-space:pre-wrap}
+  .note-item .ts{font-size:10.5px;color:var(--text-faint);margin-top:7px;display:block}
+  .fav-item .ftag{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-faint);display:block;margin-bottom:4px}
+  .fav-item .fbody{font-size:12.2px;color:var(--text-dim);line-height:1.5;margin-top:5px}
+  .del{position:absolute;top:11px;right:11px;cursor:pointer;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--text-faint)}
+  .del:hover{background:rgba(255,93,143,.25);color:#fff}
+  .del svg{width:13px;height:13px}
+  .empty{text-align:center;color:var(--text-faint);font-size:13.5px;padding:46px 12px}
+  .empty svg{width:42px;height:42px;opacity:.5;margin-bottom:12px}
+
+  .footer-note{text-align:center;color:var(--text-faint);font-size:12px;margin-top:40px;display:flex;align-items:center;justify-content:center;gap:7px}
+  .footer-note svg{width:14px;height:14px}
+
+  @media (max-width:560px){
+    .brand h1{font-size:18px}
+    .grid{grid-template-columns:1fr}
+    .shell{padding:18px 14px 70px}
+  }
+</style>
+</head>
+<body>
+<div class="bg-wrap"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="orb d"></div></div>
+<div class="grain"></div>
+
+<div class="shell">
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0b1026" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+      </div>
+      <div>
+        <h1 id="appTitle">ცოდნის დღიური</h1>
+        <p id="tagline">მსოფლიოს საუკეთესო საინტერესო ფაქტები — ყოველდღე</p>
+        <div class="updated"><span class="dot"></span><span id="updatedLabel">ბოლო განახლება</span>: <span id="updatedDate">—</span></div>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="btn" id="langBtn" title="Language / ენა">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg>
+        <span class="lang-code" id="langCode">EN</span>
+      </div>
+      <div class="btn icon-only" id="notesBtn" title="Notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12a0 0 0 0 1 0 0H4z"/><path d="M16 4v4h4M8 13h8M8 17h6"/></svg>
+        <span class="count" id="notesCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="cats" id="cats"></nav>
+  <main id="content"></main>
+
+  <div class="footer-note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+    <span id="footerNote">კონტენტი ავტომატურად ახლდება ყოველ 24 საათში</span>
+  </div>
+</div>
+
+<!-- notes drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer glass" id="drawer">
+  <div class="dhead">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7ad7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 13h8M8 17h6"/></svg>
+    <h2 id="drawerTitle">ჩემი ჩანაწერები</h2>
+    <div class="x" id="closeDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" data-tab="notes" id="tabNotes">ჩანაწერები</div>
+    <div class="tab" data-tab="favs" id="tabFavs">რჩეული</div>
+  </div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+
+<script>
+/* ====== KNOWLEDGE_DATA START — this block is rewritten automatically every 24 hours ====== */
+window.KNOWLEDGE_DATA = {
+  updated: { iso: "2026-05-21", ka: "21 მაისი, 2026", en: "May 21, 2026" },
+  categories: [
+    {
+      id: "science",
+      name: { ka: "მეცნიერება", en: "Science" },
+      articles: [
+        { n: 1, title: { ka: "ახალი მალამო აჩქარებს ჭრილობების შეხორცებას ხანდაზმულებში", en: "New topical drug speeds up wound healing in older skin" }, body: { ka: "მეცნიერებმა აღმოაჩინეს, რომ ადგილობრივად წასასმელი პრეპარატი ABT-263 მნიშვნელოვნად აუმჯობესებს ჭრილობების შეხორცებას ხანდაზმული ადამიანის კანზე. აღმოჩენა შესაძლოა დაეხმაროს ასაკთან დაკავშირებული ნელი შეხორცების პრობლემის გადაჭრას.", en: "Scientists found that a topical drug called ABT-263 can dramatically improve wound healing in older skin. The discovery could help solve the problem of slow, age-related healing." }, source: { name: "ScienceDaily", url: "https://www.sciencedaily.com/" } },
+        { n: 2, title: { ka: "ახალი ფერმენტი — შესაძლო სამიზნე ალცჰაიმერის წინააღმდეგ", en: "A newly found enzyme could be a target against Alzheimer's" }, body: { ka: "ახლად აღმოჩენილი ფერმენტი სახელად IDOL შესაძლოა გახდეს მნიშვნელოვანი ახალი სამიზნე ალცჰაიმერის დაავადებასთან ბრძოლაში. მკვლევრები იმედოვნებენ, რომ ამ ფერმენტზე ზემოქმედებით მომავალში ახალი მკურნალობის შემუშავება გახდება შესაძლებელი.", en: "A newly identified enzyme called IDOL could become an important new target in the fight against Alzheimer's disease. Researchers hope that acting on this enzyme may lead to new treatments." }, source: { name: "ScienceDaily", url: "https://www.sciencedaily.com/" } },
+        { n: 3, title: { ka: "კანადაში მიწისქვეშა ქანები ბუნებრივად გამოყოფს წყალბადს", en: "Underground rocks in Canada naturally release hydrogen" }, body: { ka: "კანადელმა მეცნიერებმა დაადგინეს, რომ უძველესი მიწისქვეშა ქანები ბუნებრივად დიდი რაოდენობით წყალბადის გაზს გამოყოფს. ეს აღმოჩენა შესაძლოა გახდეს სუფთა ენერგიის ახალი, ბუნებრივი წყარო.", en: "Canadian scientists found that ancient underground rocks are naturally producing large amounts of hydrogen gas. The discovery could become a new, natural source of clean energy." }, source: { name: "ScienceDaily", url: "https://www.sciencedaily.com/" } },
+        { n: 4, title: { ka: "იაპონიაში კვანტური „W მდგომარეობის“ მყისიერი აღმოჩენა შესაძლებელი გახდა", en: "Japan makes instant detection of quantum 'W states' possible" }, body: { ka: "იაპონელმა მკვლევრებმა შეიმუშავეს ხერხი, რომელიც საშუალებას იძლევა მყისიერად აღმოაჩინონ მოუხელთებელი კვანტური „W მდგომარეობები“. ეს მნიშვნელოვანი ნაბიჯია კვანტური ტექნოლოგიების განვითარებისთვის.", en: "Researchers in Japan developed a way to instantly detect elusive quantum 'W states.' It is an important step for the development of quantum technology." }, source: { name: "ScienceDaily", url: "https://www.sciencedaily.com/" } },
+        { n: 5, title: { ka: "უჯრედების ზედაპირზე დამალული „შაქრის კოდი“ აღმოაჩინეს", en: "A hidden 'sugar code' found on the surface of cells" }, body: { ka: "მეცნიერებმა ადამიანის უჯრედების ზედაპირზე აღმოაჩინეს დამალული „შაქრის კოდი“, რომელმაც შესაძლოა შეცვალოს დაავადებების ადრეული გამოვლენის გზა. ამისთვის გამოყენებულ იქნა გამოსახულების მიღების ახალი მეთოდი — Glycan Atlasing.", en: "Scientists discovered a hidden 'sugar code' on the surface of human cells that could change how diseases are detected early. They used a new imaging method called Glycan Atlasing." }, source: { name: "ScienceDaily", url: "https://www.sciencedaily.com/" } },
+        { n: 6, title: { ka: "რვაფეხას სამი გული და ლურჯი სისხლი აქვს", en: "An octopus has three hearts and blue blood" }, body: { ka: "რვაფეხას სამი გული აქვს: ორი ლაყუჩებში სისხლს ამოძრავებს, ერთი კი — სხეულის დანარჩენ ნაწილში. მისი სისხლი ლურჯია, რადგან ჟანგბადს რკინის ნაცვლად სპილენძის შემცველი ნივთიერება გადააქვს.", en: "An octopus has three hearts: two pump blood through the gills and one to the rest of the body. Its blood is blue because it carries oxygen using a copper-based molecule instead of iron." } },
+        { n: 7, title: { ka: "თაფლი არასდროს ფუჭდება", en: "Honey never spoils" }, body: { ka: "თაფლი ერთადერთი საკვებია, რომელიც პრაქტიკულად არასდროს ფუჭდება. არქეოლოგებმა ეგვიპტურ პირამიდებში 3000 წლის თაფლი იპოვეს, რომელიც დღემდე საჭმელად ვარგისი იყო.", en: "Honey is the only food that practically never spoils. Archaeologists found 3,000-year-old honey in Egyptian pyramids that was still edible." } },
+        { n: 8, title: { ka: "ბანანი ოდნავ რადიოაქტიურია", en: "Bananas are slightly radioactive" }, body: { ka: "ბანანი შეიცავს კალიუმ-40-ს, კალიუმის ბუნებრივ რადიოაქტიურ იზოტოპს, ამიტომ ის ოდნავ რადიოაქტიურია. რა თქმა უნდა, ბანანის ჭამა სრულიად უსაფრთხოა — საშიში დოზის მისაღებად მილიონობით ბანანი დაგჭირდებოდათ.", en: "Bananas contain potassium-40, a natural radioactive isotope of potassium, so they are slightly radioactive. Eating them is completely safe — you would need millions of bananas to get a dangerous dose." } },
+        { n: 9, title: { ka: "კუჭის მჟავა საკმარისად ძლიერია ლითონის გასახსნელადაც კი", en: "Stomach acid is strong enough to dissolve metal" }, body: { ka: "ადამიანის კუჭის წვენი იმდენად მჟავეა (pH დაახლოებით 1,5–2), რომ თეორიულად ლითონის გახსნაც კი შეუძლია. კუჭის კედელს დაცვა სჭირდება — ლორწოვანი გარსი ყოველ რამდენიმე დღეში განახლდება.", en: "Human stomach acid is so acidic (about pH 1.5–2) that it could, in theory, dissolve metal. The stomach protects itself with a mucous lining that renews every few days." } },
+        { n: 10, title: { ka: "ტარდიგრადებს კოსმოსის ვაკუუმშიც გადარჩენა შეუძლიათ", en: "Tardigrades can survive the vacuum of space" }, body: { ka: "ტარდიგრადები — პატარა წყლის არსებები — ერთ-ერთი ყველაზე გამძლე ცოცხალი ორგანიზმია დედამიწაზე. მათ შეუძლიათ გადარჩნენ ექსტრემალურ სიცხეში, სიცივეში, რადიაციასა და კოსმოსის ვაკუუმშიც კი.", en: "Tardigrades — tiny water creatures — are among the toughest living organisms on Earth. They can survive extreme heat, cold, radiation, and even the vacuum of space." } }
+      ]
+    },
+    {
+      id: "tech",
+      name: { ka: "ტექნოლოგია", en: "Technology" },
+      articles: [
+        { n: 1, title: { ka: "ერთმანეთთან თანამშრომელი AI აგენტები — ახალი ფრონტი", en: "Cooperating AI agents — the next frontier" }, body: { ka: "ხელოვნური ინტელექტის შემდეგი ეტაპი თანამშრომელი AI აგენტების გუნდებია, რომლებიც ერთად რთულ ამოცანებს ასრულებენ. ზოგი მკვლევარი თვლის, რომ ასეთი „AI თანამეცნიერები“ მომავალში ნობელის პრემიის ღირს აღმოჩენებსაც გააკეთებენ.", en: "The next stage of artificial intelligence is teams of AI agents that work together to complete complex tasks. Some researchers believe such 'AI co-scientists' could one day make Nobel-worthy discoveries." }, source: { name: "MIT Technology Review", url: "https://www.technologyreview.com/2026/04/21/1135643/10-ai-artificial-intelligence-trends-technologies-research-2026/" } },
+        { n: 2, title: { ka: "AI სისტემებმა მათემატიკის ოლიმპიადაზე ოქროს მედლის დონეს მიაღწიეს", en: "AI systems reached gold-medal level at the Math Olympiad" }, body: { ka: "Google DeepMind-ისა და OpenAI-ის სისტემებმა 2025 წლის საერთაშორისო მათემატიკურ ოლიმპიადაზე ექვსიდან ხუთი ამოცანა გადაჭრეს და ოქროს მედლის ღირსი ქულა დააგროვეს. ეს ოფიციალური შეჯიბრის პირობებში მოხდა.", en: "Systems from Google DeepMind and OpenAI solved five of six problems at the 2025 International Mathematical Olympiad and scored at a gold-medal level. It happened under official contest conditions." }, source: { name: "MIT Technology Review", url: "https://www.technologyreview.com/2026/04/21/1135643/10-ai-artificial-intelligence-trends-technologies-research-2026/" } },
+        { n: 3, title: { ka: "DeepSeek-მა მოდელების უფრო ეფექტური წვრთნის მეთოდი წარადგინა", en: "DeepSeek unveiled a more efficient way to train models" }, body: { ka: "კომპანია DeepSeek-მა 2026 წელი დიდი მოდელების უფრო ეფექტურად სწავლების ახალი მეთოდით დაიწყო. ეს საშუალებას იძლევა, ნაკლები რესურსით უფრო მძლავრი მოდელები შეიქმნას.", en: "DeepSeek started 2026 with a new method for training large models more efficiently. It makes it possible to build more powerful models with fewer resources." }, source: { name: "MIT Technology Review", url: "https://www.technologyreview.com/2026/04/21/1135643/10-ai-artificial-intelligence-trends-technologies-research-2026/" } },
+        { n: 4, title: { ka: "Google-ის ხმოვანი სათვალე — ხელის გარეშე AI დამხმარე", en: "Google's audio glasses — a hands-free AI assistant" }, body: { ka: "Google-მა წარადგინა ხმოვანი სათვალე, რომელიც 2026 წლის შემოდგომაზე უნდა გამოვიდეს. ის ხმოვანი ბრძანებებითა და რეალურ დროში განახლებებით ხელის გამოყენების გარეშე გთავაზობთ AI დახმარებას.", en: "Google unveiled audio glasses set to launch in fall 2026. They offer hands-free AI help through voice commands and real-time updates." }, source: { name: "Geeky Gadgets", url: "https://www.geeky-gadgets.com/google-io-2026-keynote-recap/" } },
+        { n: 5, title: { ka: "Google-ის სათვალე ცოცხალ თარგმანს პირდაპირ ლინზაში აჩვენებს", en: "Google's glasses show live translation right in the lens" }, body: { ka: "Google ავითარებს სათვალეს, რომელსაც ინფორმაციისა და ცოცხალი თარგმანის ჩვენება პირდაპირ ლინზაში შეუძლია. ეს ნაბიჯია AI-ის ყოველდღიურ აქსესუარებში ინტეგრაციისკენ.", en: "Google is developing glasses that can display information and live translation directly in the lens. It is a step toward putting AI into everyday accessories." }, source: { name: "Geeky Gadgets", url: "https://www.geeky-gadgets.com/google-io-2026-keynote-recap/" } },
+        { n: 6, title: { ka: "Dyson-ის რობოტი მტვერსასრუტი 190 სახის ჭუჭყს ცნობს", en: "Dyson's robot recognizes 190 kinds of dirt" }, body: { ka: "Dyson Spot + Scrub AI არის სველი და მშრალი დასუფთავების რობოტი, რომელიც AI მხედველობითა და მწვანე განათებით უხილავ ლაქებსაც კი აღმოაჩენს. მას შეუძლია 190 სახის საყოფაცხოვრებო ნივთიერების ამოცნობა და მათთან ადაპტაცია.", en: "The Dyson Spot + Scrub AI is a wet-and-dry cleaning robot that uses AI vision and green light to spot even invisible stains. It can identify and adapt to 190 types of household substances." }, source: { name: "Tom's Guide", url: "https://www.tomsguide.com/ai/toms-guide-ai-awards-2026" } },
+        { n: 7, title: { ka: "Plaud NotePin შეხვედრებს ფონურად იწერს", en: "Plaud NotePin records meetings in the background" }, body: { ka: "Plaud NotePin არის პატარა, ტარებადი AI მოწყობილობა, რომელიც შეხვედრებს ყურადღების გადატანის გარეშე იწერს და აჯამებს. ის დაგეხმარებათ მნიშვნელოვანი დეტალები არ გამოგრჩეთ.", en: "Plaud NotePin is a small, wearable AI device that records and summarizes meetings without distraction. It helps make sure you don't miss important details." }, source: { name: "Tom's Guide", url: "https://www.tomsguide.com/ai/toms-guide-ai-awards-2026" } },
+        { n: 8, title: { ka: "RingConn Gen 2 Air ჯანმრთელობას ბეჭდის სახით აკონტროლებს", en: "RingConn Gen 2 Air tracks health as a ring" }, body: { ka: "RingConn Gen 2 Air არის ჭკვიანი ბეჭედი, რომელიც ჯანმრთელობის მაჩვენებლებს მაჯის სამაჯურის გარეშე აკონტროლებს. მსუბუქი და შეუმჩნეველი დიზაინი მას ყოველდღიური ტარებისთვის მოსახერხებელს ხდის.", en: "RingConn Gen 2 Air is a smart ring that tracks health metrics without a wrist band. Its light, unobtrusive design makes it comfortable for everyday wear." }, source: { name: "Tom's Guide", url: "https://www.tomsguide.com/ai/toms-guide-ai-awards-2026" } },
+        { n: 9, title: { ka: "NVIDIA-ს რობოტები ბუნებრივ ენაზე გაცემულ ბრძანებებს იგებენ", en: "NVIDIA's robots understand commands in natural language" }, body: { ka: "NVIDIA-ს ახალი Isaac GR00T მოდელები რობოტებს საშუალებას აძლევს, გაიგონ ბუნებრივ ენაზე გაცემული ინსტრუქციები და შეასრულონ რთული, მრავალსაფეხურიანი ამოცანები. ისინი მხედველობას, ენასა და მოქმედებას აერთიანებენ.", en: "NVIDIA's new Isaac GR00T models let robots understand instructions given in natural language and perform complex, multi-step tasks. They combine vision, language, and action." }, source: { name: "NVIDIA Blog", url: "https://blogs.nvidia.com/blog/national-robotics-week-2026/" } },
+        { n: 10, title: { ka: "Beatbot AquaSense X აუზს ავტომატურად წმენდს", en: "Beatbot AquaSense X cleans your pool automatically" }, body: { ka: "Beatbot AquaSense X არის AI რობოტი, რომელიც საცურაო აუზს ავტომატურად, ადამიანის ჩარევის გარეშე წმენდს. ის ერთ-ერთია 2026 წლის ყველაზე საინტერესო ჭკვიან მოწყობილობებს შორის.", en: "Beatbot AquaSense X is an AI robot that cleans swimming pools automatically, without human help. It is one of the most interesting smart gadgets of 2026." }, source: { name: "Tom's Guide", url: "https://www.tomsguide.com/ai/toms-guide-ai-awards-2026" } }
+      ]
+    },
+    {
+      id: "world",
+      name: { ka: "მსოფლიო", en: "World" },
+      articles: [
+        { n: 1, title: { ka: "ამაზონის ტყეში მდინარე თითქმის მდუღარე წყლით მიედინება", en: "A river in the Amazon flows with near-boiling water" }, body: { ka: "პერუს ამაზონის ჯუნგლებში მიედინება მდინარე შანაი-ტიმპიშკა, რომლის წყლის ტემპერატურა თითქმის 100°C-ს აღწევს. გასაოცარია, რომ ის უახლოეს ვულკანს 600 კილომეტრით არის დაშორებული — წყალს მიწისქვეშა გეოთერმული წყაროები ახურებს.", en: "In Peru's Amazon jungle flows the Shanay-Timpishka river, whose water reaches almost 100°C. Remarkably, it is 600 kilometers from the nearest volcano — underground geothermal springs heat the water." } },
+        { n: 2, title: { ka: "ოკეანის ფსკერზე დამალულია მთელი კონტინენტი — ზელანდია", en: "An entire continent is hidden under the ocean — Zealandia" }, body: { ka: "ზელანდია არის კონტინენტი, რომელიც ინდოეთზე ორჯერ დიდია, მაგრამ თითქმის მთლიანად წყნარი ოკეანის ქვეშაა დამალული. მისი 94% წყლის ქვეშაა — ზედაპირზე მხოლოდ ახალი ზელანდია და ახალი კალედონია მოჩანს.", en: "Zealandia is a continent twice the size of India, but almost entirely hidden under the Pacific Ocean. About 94% of it is underwater — only New Zealand and New Caledonia rise above the surface." } },
+        { n: 3, title: { ka: "ვენესუელის ტბას წელიწადში 260 დღე ელვა ურტყამს", en: "A lake in Venezuela is struck by lightning 260 days a year" }, body: { ka: "ვენესუელაში მდებარე ტბა მარაკაიბო „ელვის დედაქალაქად“ იწოდება: მას წელიწადში დაახლოებით 260 დღე ელავს, ზოგჯერ წუთში 28-ჯერ. ამ მოვლენას კატატუმბოს ელვა ეწოდება.", en: "Lake Maracaibo in Venezuela is called the 'lightning capital': it sees lightning about 260 days a year, sometimes 28 times a minute. The phenomenon is known as Catatumbo lightning." } },
+        { n: 4, title: { ka: "კუნძული ტბაში, ტბა კუნძულზე — და ასე რამდენჯერმე", en: "An island in a lake, on an island — several times over" }, body: { ka: "ფილიპინებში მდებარე ვულკან-პოინტი არის კუნძული კრატერის ტბაში, რომელიც მდებარეობს ვულკანის კუნძულზე, ეს კი — ტაალის ტბაში, ლუსონის კუნძულზე. ეს დედამიწის ერთ-ერთი ყველაზე უჩვეულო ბუნებრივი წარმონაქმნია.", en: "Vulcan Point in the Philippines is an island in a crater lake, which sits on a volcanic island, within Taal Lake, on Luzon Island. It is one of Earth's most unusual natural formations." } },
+        { n: 5, title: { ka: "ავსტრალია მთვარეზე განიერია", en: "Australia is wider than the Moon" }, body: { ka: "ავსტრალიის სიგანე აღმოსავლეთიდან დასავლეთამდე დაახლოებით 4000 კილომეტრია, ხოლო მთვარის დიამეტრი — დაახლოებით 3475 კილომეტრი. ანუ ავსტრალია მთვარეზე განიერია.", en: "Australia is about 4,000 kilometers wide from east to west, while the Moon's diameter is about 3,475 kilometers. So Australia is wider than the Moon." } },
+        { n: 6, title: { ka: "სარგასოს ზღვას სანაპირო საერთოდ არ აქვს", en: "The Sargasso Sea has no coastline at all" }, body: { ka: "სარგასოს ზღვა ერთადერთი ზღვაა მსოფლიოში, რომელსაც ხმელეთის სანაპირო საერთოდ არ აქვს. მის საზღვრებს ხმელეთის ნაცვლად ოკეანის დინებები ქმნის.", en: "The Sargasso Sea is the only sea in the world with no land coastline. Its boundaries are formed by ocean currents instead of land." } },
+        { n: 7, title: { ka: "ევერესტი მთლიანად ჩაეტევა მარიანას ღრმულში", en: "Mount Everest would fit entirely inside the Mariana Trench" }, body: { ka: "მსოფლიოს უმაღლესი მთა ევერესტი (8849 მ) მთლიანად ჩაეტევა მარიანას ღრმულში — ოკეანის ყველაზე ღრმა წერტილში (დაახლოებით 11000 მ). მწვერვალამდე ჯერ კიდევ ორი კილომეტრი წყალი დარჩებოდა.", en: "The world's tallest mountain, Everest (8,849 m), would fit entirely inside the Mariana Trench — the ocean's deepest point (about 11,000 m). There would still be about two kilometers of water above the peak." } },
+        { n: 8, title: { ka: "რუსეთი 11 დროის სარტყელს მოიცავს", en: "Russia spans 11 time zones" }, body: { ka: "რუსეთი იმდენად დიდია, რომ 11 დროის სარტყელს მოიცავს. როდესაც ქვეყნის ერთ კიდეზე დილაა, მეორეზე უკვე ღამდება.", en: "Russia is so large that it covers 11 time zones. When it is morning on one edge of the country, it is already getting dark on the other." } },
+        { n: 9, title: { ka: "აფრიკა ერთადერთი კონტინენტია ოთხივე ნახევარსფეროში", en: "Africa is the only continent in all four hemispheres" }, body: { ka: "აფრიკა ერთადერთი კონტინენტია, რომელიც ერთდროულად მდებარეობს ჩრდილოეთ, სამხრეთ, აღმოსავლეთ და დასავლეთ ნახევარსფეროში. მას კვეთს როგორც ეკვატორი, ასევე გრინვიჩის მერიდიანი.", en: "Africa is the only continent located at once in the northern, southern, eastern, and western hemispheres. It is crossed by both the Equator and the Prime Meridian." } },
+        { n: 10, title: { ka: "მკვდარ ზღვაში ჩაძირვა შეუძლებელია", en: "You can't sink in the Dead Sea" }, body: { ka: "მკვდარი ზღვა იმდენად მარილიანია, რომ წყალში ადამიანი ბუნებრივად ტივტივებს და ჩაძირვა პრაქტიკულად შეუძლებელია. ის ასევე ხმელეთის ყველაზე დაბალი წერტილია — ზღვის დონიდან დაახლოებით 430 მეტრით ქვემოთ.", en: "The Dead Sea is so salty that a person floats naturally and sinking is practically impossible. It is also the lowest point on land — about 430 meters below sea level." } }
+      ]
+    },
+    {
+      id: "sports",
+      name: { ka: "სპორტი", en: "Sports" },
+      articles: [
+        { n: 1, title: { ka: "2026 წლის მსოფლიო ჩემპიონატი ისტორიაში უდიდესი იქნება", en: "The 2026 World Cup will be the biggest in history" }, body: { ka: "ფეხბურთის 2026 წლის მსოფლიო ჩემპიონატი 11 ივნისიდან 19 ივლისამდე გაიმართება. ეს ისტორიაში პირველი ჩემპიონატია, რომელსაც სამი ქვეყანა — აშშ, კანადა და მექსიკა — ერთად მასპინძლობს, და პირველი 48 გუნდითა და 104 მატჩით.", en: "The 2026 FIFA World Cup runs from June 11 to July 19. It is the first ever hosted by three countries — the USA, Canada, and Mexico — and the first with 48 teams and 104 matches." }, source: { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup" } },
+        { n: 2, title: { ka: "მსოფლიო ჩემპიონატი მექსიკაში, ლეგენდარულ „აცტეკაზე“ გაიხსნება", en: "The World Cup opens in Mexico at the legendary Azteca" }, body: { ka: "ჩემპიონატის გახსნის მატჩი 11 ივნისს მექსიკაში, ცნობილ სტადიონ „ესტადიო აცტეკაზე“ გაიმართება, სადაც მასპინძელი მექსიკის ნაკრები ითამაშებს.", en: "The opening match takes place on June 11 in Mexico at the famous Estadio Azteca, where the host nation Mexico will play." }, source: { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup" } },
+        { n: 3, title: { ka: "ფინალი ნიუ-იორკის მახლობლად, „MetLife“-ის სტადიონზე გაიმართება", en: "The final will be held near New York, at MetLife Stadium" }, body: { ka: "2026 წლის მსოფლიო ჩემპიონატის ფინალი 19 ივლისს „MetLife“-ის სტადიონზე, ნიუ-იორკისა და ნიუ-ჯერსის მიდამოებში გაიმართება.", en: "The 2026 World Cup final will be held on July 19 at MetLife Stadium, in the New York / New Jersey area." }, source: { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup" } },
+        { n: 4, title: { ka: "ნიუ-იორკის „ნიქსმა“ 22 ქულიანი ჩამორჩენა გადააბრუნა", en: "New York's Knicks erased a 22-point deficit" }, body: { ka: "NBA-ის აღმოსავლეთის კონფერენციის ფინალის პირველ მატჩში „ნიქსმა“ „კავალიერსი“ დამატებით დროში 115:104 დაამარცხა. ჯეილენ ბრანსონმა გუნდი 22 ქულიანი ჩამორჩენიდან გამოიყვანა.", en: "In Game 1 of the NBA Eastern Conference finals, the Knicks beat the Cavaliers 115–104 in overtime. Jalen Brunson brought the team back from a 22-point deficit." }, source: { name: "ESPN", url: "https://www.espn.com/nba/story/_/id/48771425/2026-nba-playoffs-conference-finals-takeaways-thunder-spurs-knicks-cavaliers" } },
+        { n: 5, title: { ka: "ვემბანიამას 41 ქულა და 24 ბორბი დასავლეთის ფინალში", en: "Wembanyama's 41 points and 24 rebounds in the West finals" }, body: { ka: "დასავლეთის კონფერენციის ფინალის პირველ მატჩში „სან-ანტონიო სპერსმა“ „ოკლაჰომა-სიტი თანდერი“ ორმაგ დამატებით დროში 122:115 დაამარცხა. ვიქტორ ვემბანიამამ 41 ქულა და 24 მოხსნა დააგროვა.", en: "In Game 1 of the Western Conference finals, the San Antonio Spurs beat the Oklahoma City Thunder 122–115 in double overtime. Victor Wembanyama posted 41 points and 24 rebounds." }, source: { name: "ESPN", url: "https://www.espn.com/nba/story/_/id/48771425/2026-nba-playoffs-conference-finals-takeaways-thunder-spurs-knicks-cavaliers" } },
+        { n: 6, title: { ka: "NBA-ის ფინალური სერია 3 ივნისს დაიწყება", en: "The NBA Finals begin on June 3" }, body: { ka: "2026 წლის NBA-ის საფინალო სერია 3 ივნისს დაიწყება. ყველა მატჩი 20:30-ზე (აღმოსავლეთის დროით) გაიმართება და ტელეარხ ABC-ით გადაიცემა.", en: "The 2026 NBA Finals series begins on June 3. Every game tips off at 8:30 p.m. Eastern and is broadcast on ABC." }, source: { name: "ESPN", url: "https://www.espn.com/nba/" } },
+        { n: 7, title: { ka: "ვემბანიამა — ისტორიაში პირველი ერთხმად აღიარებული საუკეთესო მცველი", en: "Wembanyama — first ever unanimous Defensive Player of the Year" }, body: { ka: "ვიქტორ ვემბანიამა გახდა NBA-ის ისტორიაში პირველი მოთამაშე, რომელიც წლის საუკეთესო თავდამცველად ერთხმად აირჩიეს.", en: "Victor Wembanyama became the first player in NBA history to be voted Defensive Player of the Year unanimously." }, source: { name: "Yahoo Sports", url: "https://sports.yahoo.com/articles/sporting-news-nba-teams-2026-110001190.html" } },
+        { n: 8, title: { ka: "შეი გილჯეს-ალექსანდერმა MVP-ის წოდება შეინარჩუნა", en: "Shai Gilgeous-Alexander keeps the MVP title" }, body: { ka: "შეი გილჯეს-ალექსანდერი ზედიზედ მეორედ გახდა NBA-ის რეგულარული სეზონის ყველაზე ღირებული მოთამაშე (MVP).", en: "Shai Gilgeous-Alexander became the NBA regular-season Most Valuable Player (MVP) for the second year in a row." }, source: { name: "Yahoo Sports", url: "https://sports.yahoo.com/articles/sporting-news-nba-teams-2026-110001190.html" } },
+        { n: 9, title: { ka: "ზამთრის ოლიმპიადა იტალიაში, მილანსა და კორტინაში გაიმართა", en: "The Winter Olympics were held in Milan and Cortina, Italy" }, body: { ka: "2026 წლის ზამთრის ოლიმპიური თამაშები თებერვალში იტალიაში, მილანსა და კორტინა-დ'ამპეცოში გაიმართა.", en: "The 2026 Winter Olympic Games were held in February in Italy, in Milan and Cortina d'Ampezzo." }, source: { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/2026" } },
+        { n: 10, title: { ka: "„სიეტლ სიჰოქსმა“ სუპერ ბოული მოიგო, ბედ ბანიმ შესვენებაზე იმღერა", en: "Seattle Seahawks won the Super Bowl; Bad Bunny sang at halftime" }, body: { ka: "ამერიკული ფეხბურთის სუპერ ბოულში „სიეტლ სიჰოქსმა“ „ნიუ-ინგლენდ პატრიოტსი“ დაამარცხა. შესვენების შოუ პირველად ძირითადად ესპანურ ენაზე შესრულდა — სცენაზე ბედ ბანი იყო.", en: "In American football's Super Bowl, the Seattle Seahawks beat the New England Patriots. The halftime show was performed mainly in Spanish for the first time, headlined by Bad Bunny." }, source: { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/2026" } }
+      ]
+    },
+    {
+      id: "entertainment",
+      name: { ka: "გართობა", en: "Entertainment" },
+      articles: [
+        { n: 1, title: { ka: "სუპერ მარიოს ფილმმა 2 მილიარდ დოლარს გადააჭარბა", en: "The Super Mario movie passed $2 billion" }, body: { ka: "„The Super Mario Galaxy Movie“ გახდა პირველი ვიდეოთამაშზე დაფუძნებული ფილმების სერია, რომელმაც 2 მილიარდ დოლარს გადააჭარბა. ეს ანიმაციური ფრენშაიზის უდიდესი წარმატებაა.", en: "'The Super Mario Galaxy Movie' became the first video-game-based film franchise to surpass $2 billion. It is the biggest success for an animated franchise." }, source: { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/2026_in_film" } },
+        { n: 2, title: { ka: "მაიკლ ჯექსონის ბიოგრაფიულმა ფილმმა რეკორდი დაამყარა", en: "Michael Jackson biopic set a record" }, body: { ka: "ბიოგრაფიულმა ფილმმა „Michael“ ბიოგრაფიული ფილმებისთვის უდიდესი საგახსნელო შემოსავალი — მსოფლიო მასშტაბით 217,4 მილიონი დოლარი — დააფიქსირა.", en: "The biopic 'Michael' recorded the biggest opening weekend ever for a biopic — $217.4 million worldwide." }, source: { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/2026_in_film" } },
+        { n: 3, title: { ka: "„Avengers: Doomsday“ — წლის ერთ-ერთი ყველაზე მოლოდინში მყოფი ფილმი", en: "'Avengers: Doomsday' — one of the year's most anticipated films" }, body: { ka: "Marvel-ის ახალი ფილმი „Avengers: Doomsday“ 2026 წლის დეკემბერში გამოვა და წლის ყველაზე მოლოდინში მყოფ ფილმებს შორისაა.", en: "Marvel's new film 'Avengers: Doomsday' arrives in December 2026 and is among the most anticipated movies of the year." }, source: { name: "Rotten Tomatoes", url: "https://editorial.rottentomatoes.com/article/the-most-anticipated-movies-of-2026/" } },
+        { n: 4, title: { ka: "„Dune: Part Three“ დეკემბერში გამოვა", en: "'Dune: Part Three' arrives in December" }, body: { ka: "ცნობილი სამეცნიერო-ფანტასტიკური საგის გაგრძელება „Dune: Part Three“ 2026 წლის დეკემბერში გამოვა და მილიონობით თაყვანისმცემელი ელოდება.", en: "'Dune: Part Three', the next chapter of the famous sci-fi saga, arrives in December 2026, awaited by millions of fans." }, source: { name: "Rotten Tomatoes", url: "https://editorial.rottentomatoes.com/article/the-most-anticipated-movies-of-2026/" } },
+        { n: 5, title: { ka: "„Hunger Games“-ის ახალი ნაწილი ნოემბერში გამოვა", en: "A new 'Hunger Games' chapter arrives in November" }, body: { ka: "„The Hunger Games: Sunrise on the Reaping“ 2026 წლის ნოემბერში გამოვა და პოპულარული ფრენშაიზის ისტორიას აგრძელებს.", en: "'The Hunger Games: Sunrise on the Reaping' arrives in November 2026, continuing the story of the popular franchise." }, source: { name: "Rotten Tomatoes", url: "https://editorial.rottentomatoes.com/article/the-most-anticipated-movies-of-2026/" } },
+        { n: 6, title: { ka: "ბილი აილიშის საკონცერტო ფილმს ჯეიმს კამერონი ადგამს", en: "James Cameron is directing Billie Eilish's concert film" }, body: { ka: "ბილი აილიშის ტური „Hit Me Hard and Soft“ სრულმეტრაჟიან საკონცერტო ფილმად, 3D ფორმატში გამოვა. რეჟისორი ცნობილი ჯეიმს კამერონია.", en: "Billie Eilish's 'Hit Me Hard and Soft' tour is being released as a feature-length concert film in 3D. The director is the renowned James Cameron." }, source: { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/2026_in_film" } },
+        { n: 7, title: { ka: "ბედ ბანიმ ისტორია შექმნა — პირველი ესპანურენოვანი ალბომი წლის საუკეთესოდ", en: "Bad Bunny made history — first Spanish-language Album of the Year" }, body: { ka: "ბედ ბანის ალბომი „Debí Tirar Más Fotos“ გახდა პირველი ესპანურენოვანი ალბომი, რომელმაც „გრემის“ მთავარი ჯილდო — წლის საუკეთესო ალბომი — მოიპოვა.", en: "Bad Bunny's album 'Debí Tirar Más Fotos' became the first Spanish-language album to win the Grammy for Album of the Year." }, source: { name: "Britannica", url: "https://www.britannica.com/topic/Major-Events-of-2026" } },
+        { n: 8, title: { ka: "BTS ახალი ალბომითა და მსოფლიო ტურით ბრუნდება", en: "BTS returns with a new album and world tour" }, body: { ka: "სამხრეთ კორეული ჯგუფი BTS 2026 წელს ახალი ალბომითა და მსოფლიო ტურით ბრუნდება. ეს წლის ერთ-ერთი ყველაზე დიდი მუსიკალური მოვლენაა.", en: "South Korean group BTS returns in 2026 with a new album and a world tour. It is one of the year's biggest music events." }, source: { name: "The Hollywood Reporter", url: "https://www.hollywoodreporter.com/lists/2026-concerts-tours-guide/" } },
+        { n: 9, title: { ka: "არიანა გრანდე შვიდი წლის შემდეგ სცენაზე ბრუნდება", en: "Ariana Grande returns to the stage after seven years" }, body: { ka: "მომღერალი არიანა გრანდე შვიდი წლის შემდეგ კონცერტებზე ბრუნდება, რასაც თაყვანისმცემლები დიდი ხნის განმავლობაში ელოდნენ.", en: "Singer Ariana Grande returns to live shows after seven years, something fans had awaited for a long time." }, source: { name: "The Hollywood Reporter", url: "https://www.hollywoodreporter.com/lists/2026-concerts-tours-guide/" } },
+        { n: 10, title: { ka: "ბრუნო მარსი ახალი ალბომითა და ტურით „The Romantic“ ბრუნდება", en: "Bruno Mars returns with a new album and 'The Romantic' tour" }, body: { ka: "ბრუნო მარსი ახალი მსოფლიო ტურით „The Romantic“ ბრუნდება, თითქმის ათწლეულის შემდეგ. ახალი ალბომი თებერვალში გამოვა.", en: "Bruno Mars returns with a new world tour, 'The Romantic', after nearly a decade. The new album arrives in February." }, source: { name: "Rolling Stone", url: "https://www.rollingstone.com/music/music-features/2026-anticipated-tours-1235494665/" } }
+      ]
+    },
+    {
+      id: "history",
+      name: { ka: "ისტორია", en: "History" },
+      articles: [
+        { n: 1, title: { ka: "სამეფოთა ველზე ფარაონ თუტმოს II-ის საფლავი აღმოაჩინეს", en: "Pharaoh Thutmose II's tomb found in the Valley of the Kings" }, body: { ka: "ეგვიპტეში, სამეფოთა ველზე აღმოაჩინეს ფარაონ თუტმოს II-ის საფლავი — პირველი ფარაონის სამარხი ამ ადგილას ტუტანჰამონის შემდეგ. თუტმოს II დაახლოებით 3500 წლის წინ მართავდა და ტუტანჰამონის შორეული წინაპარი იყო.", en: "In Egypt's Valley of the Kings, the tomb of pharaoh Thutmose II was discovered — the first pharaonic tomb found there since Tutankhamun. Thutmose II ruled about 3,500 years ago and was a distant ancestor of Tutankhamun." }, source: { name: "Archaeology Magazine", url: "https://archaeology.org/collection/top-10-discoveries-of-2025/" } },
+        { n: 2, title: { ka: "43000 წლის ნეანდერტალელის თითის ანაბეჭდი იპოვეს", en: "A 43,000-year-old Neanderthal fingerprint was found" }, body: { ka: "ესპანეთში აღმოაჩინეს 43000 წლის ქვა, რომელზეც ნეანდერტალელის თითის ანაბეჭდია წითელი ოხრათი დატანილი. მკვლევრების აზრით, ის განზრახ დაიდო, რომ ქვა ადამიანის სახეს დამსგავსებოდა — ეს ერთ-ერთი უძველესი აბსტრაქციაა ისტორიაში.", en: "In Spain, a 43,000-year-old stone was found bearing a Neanderthal fingerprint made in red ochre. Researchers think it was placed deliberately to make the stone look like a human face — one of the oldest such abstractions in history." }, source: { name: "Archaeology Magazine", url: "https://archaeology.org/collection/top-10-discoveries-of-2025/" } },
+        { n: 3, title: { ka: "ნორვეგიაში უძველესი ოქროს ბეჭედი იპოვეს", en: "An ancient gold ring was found in Norway" }, body: { ka: "ნორვეგიაში, ტონსბერგში აღმოაჩინეს იდეალურად შემონახული შუა საუკუნეების ოქროს ბეჭედი დახვეწილი ფილიგრანული ნამუშევრით.", en: "In Tønsberg, Norway, a perfectly preserved medieval gold ring with delicate filigree work was discovered." }, source: { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/2026_in_archaeology" } },
+        { n: 4, title: { ka: "ინგლისში 2000 წლის რკინის ხანის საომარი საყვირი იპოვეს", en: "A 2,000-year-old Iron Age war trumpet found in England" }, body: { ka: "ინგლისში, დასავლეთ ნორფოლკში აღმოაჩინეს თითქმის სრულად შემონახული რკინის ხანის საომარი საყვირი — კარნიქსი — და ღორის თავის ფორმის დროშის სადგარი. განძი დაახლოებით 2000 წლისაა.", en: "In West Norfolk, England, a nearly complete Iron Age war trumpet — a carnyx — and a boar's-head flag standard were found. The hoard is about 2,000 years old." }, source: { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/2026_in_archaeology" } },
+        { n: 5, title: { ka: "ძვლების ანალიზმა ჯეიმსთაუნის დასახლების დავიწყებული ისტორია გაამხილა", en: "Bone analysis revealed a forgotten Jamestown story" }, body: { ka: "ცხოველთა ძვლების ახალმა ანალიზმა აჩვენა, რომ ინგლისელმა კოლონისტებმა 1607 წელს ჯეიმსთაუნში ვირები ჩაიყვანეს — ფაქტი, რომელიც ისტორიულ ჩანაწერებში არ იყო ნახსენები.", en: "New analysis of animal bones showed that English colonists brought donkeys to Jamestown in 1607 — a fact not mentioned in the historical record." }, source: { name: "Archaeology Magazine", url: "https://archaeology.org/collection/top-10-discoveries-of-2025/" } },
+        { n: 6, title: { ka: "6400 წლის წინ ლომის შეტევას გადარჩენილი ბიჭის სამარხი იპოვეს", en: "A 6,400-year-old grave of a boy who survived a lion attack" }, body: { ka: "არქეოლოგებმა აღმოაჩინეს 6400 წლის მოზარდი ბიჭის სამარხი, რომლის თავის ქალაზე ლომის შეტევის კვალია. ჭრილობებზე შეხორცების ნიშნები მიუთითებს, რომ ბიჭი თავდასხმას გადაურჩა და კიდევ რამდენიმე წელი იცოცხლა საზოგადოების მზრუნველობით.", en: "Archaeologists found the 6,400-year-old grave of a teenage boy whose skull bears the marks of a lion attack. Signs of healing show the boy survived and lived several more years with the community's care." }, source: { name: "Archaeology Magazine", url: "https://archaeology.org/collection/top-10-discoveries-of-2025/" } },
+        { n: 7, title: { ka: "კლეოპატრა მთვარეზე გაფრენასთან უფრო ახლოს ცხოვრობდა, ვიდრე პირამიდების აშენებასთან", en: "Cleopatra lived closer to the Moon landing than to the pyramids" }, body: { ka: "დიდი პირამიდა დაახლოებით ძვ. წ. 2560 წელს აშენდა, კლეოპატრა კი ძვ. წ. I საუკუნეში ცხოვრობდა. ამიტომ მისი ეპოქა დროში უფრო ახლოსაა 1969 წლის მთვარეზე გაფრენასთან, ვიდრე პირამიდების მშენებლობასთან.", en: "The Great Pyramid was built around 2560 BC, while Cleopatra lived in the 1st century BC. So her era is closer in time to the 1969 Moon landing than to the building of the pyramids." } },
+        { n: 8, title: { ka: "ოქსფორდის უნივერსიტეტი აცტეკების იმპერიაზე ძველია", en: "Oxford University is older than the Aztec Empire" }, body: { ka: "ოქსფორდის უნივერსიტეტში სწავლება უკვე 1096 წელს მიმდინარეობდა. აცტეკების დედაქალაქი ტენოჩტიტლანი კი მხოლოდ 1325 წელს დაარსდა — ანუ ოქსფორდი მათზე 200 წელზე მეტით ძველია.", en: "Teaching was already taking place at Oxford by 1096. The Aztec capital Tenochtitlan was founded only in 1325 — making Oxford more than 200 years older." } },
+        { n: 9, title: { ka: "ჩინეთის დიდი კედელი კოსმოსიდან შეუიარაღებელი თვალით არ ჩანს", en: "The Great Wall of China is not visible from space with the naked eye" }, body: { ka: "გავრცელებული რწმენის საწინააღმდეგოდ, ჩინეთის დიდი კედელი კოსმოსიდან შეუიარაღებელი თვალით არ ჩანს. ის ძალიან ვიწროა და გარშემო ლანდშაფტს ფერითაც ერწყმის.", en: "Contrary to popular belief, the Great Wall of China is not visible from space with the naked eye. It is very narrow and blends in color with the surrounding landscape." } },
+        { n: 10, title: { ka: "ისტორიაში ყველაზე მოკლე ომი მხოლოდ 38 წუთს გაგრძელდა", en: "The shortest war in history lasted only 38 minutes" }, body: { ka: "1896 წლის ანგლო-ზანზიბარის ომი ისტორიაში ყველაზე მოკლე ომად ითვლება — ის დაახლოებით 38 წუთს გაგრძელდა, სანამ ზანზიბარი დანებდებოდა.", en: "The Anglo-Zanzibar War of 1896 is considered the shortest war in history — it lasted about 38 minutes before Zanzibar surrendered." } }
+      ]
+    },
+    {
+      id: "space",
+      name: { ka: "კოსმოსი", en: "Space" },
+      articles: [
+        { n: 1, title: { ka: "ჯეიმს ვების ტელესკოპმა სამყაროს „კოსმოსური ქსელი“ დახატა", en: "The James Webb telescope mapped the universe's 'cosmic web'" }, body: { ka: "NASA-ს ჯეიმს ვების კოსმოსურმა ტელესკოპმა შექმნა აქამდე ყველაზე ნათელი რუკა „კოსმოსური ქსელისა“ — გიგანტური დამალული სტრუქტურისა, რომელიც გალაქტიკებს ერთმანეთთან აკავშირებს.", en: "NASA's James Webb Space Telescope created the clearest map yet of the 'cosmic web' — the giant hidden structure that connects galaxies across space." }, source: { name: "NASA Science", url: "https://science.nasa.gov/mission/webb/latestnews/" } },
+        { n: 2, title: { ka: "ახლომდებარე ვარსკვლავთან პოტენციურად საცხოვრებელი პლანეტა აღმოაჩინეს", en: "A potentially habitable planet found at a nearby star" }, body: { ka: "მეცნიერებმა აღმოაჩინეს Ross 318 b — ზე-დედამიწა, რომელიც ახლომდებარე წითელი ჯუჯა ვარსკვლავის საცხოვრებელ ზონაში ბრუნავს. მისი მასა დედამიწაზე დაახლოებით ექვსჯერ მეტია, ხოლო ერთი წელი 39,6 დღეს გრძელდება.", en: "Scientists discovered Ross 318 b — a super-Earth orbiting in the habitable zone of a nearby red dwarf star. Its mass is about six times Earth's, and one year lasts 39.6 days." }, source: { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/2026_in_science" } },
+        { n: 3, title: { ka: "ვების ტელესკოპმა გიგანტური გალაქტიკა იპოვა, რომელიც არ ბრუნავს", en: "Webb found a giant galaxy that doesn't spin" }, body: { ka: "ჯეიმს ვების ტელესკოპმა აღმოაჩინა მასიური გალაქტიკა, რომელიც დიდი აფეთქებიდან 2 მილიარდ წელზე ნაკლებში ჩამოყალიბდა და საერთოდ არ ბრუნავს. ეს არსებულ თეორიებს ეწინააღმდეგება, რომელთა მიხედვით ახალგაზრდა გალაქტიკები ჯერ კიდევ უნდა ბრუნავდნენ.", en: "The James Webb telescope found a massive galaxy that formed less than 2 billion years after the Big Bang and doesn't rotate at all. This challenges existing theories that young galaxies should still be spinning." }, source: { name: "ScienceDaily", url: "https://www.sciencedaily.com/releases/2026/05/260506225135.htm" } },
+        { n: 4, title: { ka: "ადრეულ სამყაროში ხუთი გალაქტიკის შერწყმა დააფიქსირეს", en: "A merger of five galaxies spotted in the early universe" }, body: { ka: "ასტრონომებმა აღმოაჩინეს მინიმუმ ხუთი გალაქტიკის შერწყმის მოვლენა, რომელიც დიდი აფეთქებიდან დაახლოებით 800 მილიონ წელში მოხდა. შეჯახება მძიმე ელემენტებს თავად გალაქტიკების მიღმაც ანაწილებდა.", en: "Astronomers found a merger of at least five galaxies that happened about 800 million years after the Big Bang. The collision was spreading heavy elements even beyond the galaxies themselves." }, source: { name: "Texas A&M", url: "https://stories.tamu.edu/news/2026/01/29/james-webb-space-telescope-finds-an-early%E2%80%91universe-galaxy-collision-no-one-expected/" } },
+        { n: 5, title: { ka: "სხვა გალაქტიკაში იშვიათი ორგანული მოლეკულები აღმოაჩინეს", en: "Rare organic molecules found in another galaxy" }, body: { ka: "მკვლევრებმა ახლომდებარე გალაქტიკაში აღმოაჩინეს ნახშირბადით მდიდარი ნაერთები — ბენზოლი, მეთანი და თვით მეტილის რადიკალი, რომელიც აქამდე ირმის ნახტომის გარეთ არასდროს დაფიქსირებულა.", en: "Researchers detected carbon-rich compounds in a nearby galaxy — benzene, methane, and even the methyl radical, never before seen outside the Milky Way." }, source: { name: "ScienceDaily", url: "https://www.sciencedaily.com/releases/2026/02/260211073026.htm" } },
+        { n: 6, title: { ka: "ჯუჯა გალაქტიკაში იშვიათი კოსმოსური მტვერი იპოვეს", en: "Rare cosmic dust found in a dwarf galaxy" }, body: { ka: "ჯუჯა გალაქტიკა Sextans A-ში ასტრონომებმა ორი იშვიათი სახის მტვერი აღმოაჩინეს, მათ შორის მეტალური რკინა და სილიციუმის კარბიდი. ეს აჩვენებს, რომ მძიმე ელემენტების სიმცირის პირობებშიც კი ვარსკვლავებს მტვრის მარცვლების შექმნა შეუძლიათ.", en: "In the dwarf galaxy Sextans A, astronomers found two rare kinds of dust, including metallic iron and silicon carbide. It shows that even with few heavy elements, stars can still forge dust grains." }, source: { name: "NASA Science", url: "https://science.nasa.gov/missions/webb/nasa-webb-finds-early-universe-analogs-unexpected-talent-for-making-dust/" } },
+        { n: 7, title: { ka: "აქამდე ყველაზე შორეული „მედუზა-გალაქტიკა“ დააფიქსირეს", en: "The most distant 'jellyfish galaxy' ever recorded" }, body: { ka: "ასტრონომებმა დააფიქსირეს აქამდე ყველაზე შორეული „მედუზა-გალაქტიკა“ — კოსმოსური უცნაურობა, რომელსაც გრძელი, საცეცებივით კუდები მოსდევს გაზისა და ახალშობილი ვარსკვლავებისგან.", en: "Astronomers recorded the most distant 'jellyfish galaxy' yet — a cosmic oddity trailing long, tentacle-like tails of gas and newborn stars." }, source: { name: "ScienceDaily", url: "https://www.sciencedaily.com/releases/2026/03/260303050635.htm" } },
+        { n: 8, title: { ka: "ურანს ახალი, 29-ე მთვარე აღმოაჩნდა", en: "Uranus turned out to have a new, 29th moon" }, body: { ka: "მეცნიერებმა აღმოაჩინეს ურანის ირგვლივ მოძრავი აქამდე უცნობი მთვარე, რითაც პლანეტის ცნობილ თანამგზავრთა რიცხვი 29-მდე გაიზარდა.", en: "Scientists discovered a previously unknown moon orbiting Uranus, raising the planet's number of known satellites to 29." }, source: { name: "NASA Science", url: "https://science.nasa.gov/mission/webb/latestnews/" } },
+        { n: 9, title: { ka: "ნეიტრონული ვარსკვლავის ერთი ჩაის კოვზი მილიარდობით ტონას იწონის", en: "One teaspoon of a neutron star weighs billions of tons" }, body: { ka: "ნეიტრონული ვარსკვლავი იმდენად მკვრივია, რომ მისი ნივთიერების ერთი ჩაის კოვზი დედამიწაზე დაახლოებით 6 მილიარდ ტონას იწონიდა. ეს სამყაროს ერთ-ერთი ყველაზე მკვრივი ცნობილი ობიექტია.", en: "A neutron star is so dense that one teaspoon of its material would weigh about 6 billion tons on Earth. It is one of the densest known objects in the universe." } },
+        { n: 10, title: { ka: "ვენერაზე ერთი დღე უფრო გრძელია, ვიდრე ერთი წელი", en: "On Venus, one day is longer than one year" }, body: { ka: "ვენერა საკუთარი ღერძის გარშემო იმდენად ნელა ბრუნავს, რომ მისი ერთი დღე (ერთი სრული ბრუნვა) უფრო გრძელია, ვიდრე მისი ერთი წელი (მზის გარშემო ერთი შემოვლა).", en: "Venus rotates on its axis so slowly that one day (a full rotation) is longer than one year (a single orbit around the Sun)." } }
+      ]
+    }
+  ]
+};
+/* ====== KNOWLEDGE_DATA END ====== */
+</script>
+<script>
+(function(){
+  "use strict";
+  var DATA = window.KNOWLEDGE_DATA || {categories:[],updated:{}};
+  var LS = window.localStorage;
+  function get(k,d){try{var v=LS.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+  function set(k,v){try{LS.setItem(k,JSON.stringify(v));}catch(e){}}
+
+  var state = {
+    lang: get('dk_lang','ka'),
+    cat:  get('dk_cat','all'),
+    favs: get('dk_favs',[]),
+    notes:get('dk_notes',[]),
+    tab:'notes'
+  };
+
+  var UI = {
+    appTitle:{ka:'ცოდნის დღიური',en:'Daily Knowledge'},
+    tagline:{ka:'მსოფლიოს საუკეთესო საინტერესო ფაქტები — ყოველდღე',en:"The world's most interesting facts — every day"},
+    updated:{ka:'ბოლო განახლება',en:'Last updated'},
+    all:{ka:'ყველა',en:'All'},
+    notesTitle:{ka:'ჩემი ჩანაწერები',en:'My Notes'},
+    notes:{ka:'ჩანაწერები',en:'Notes'},
+    favs:{ka:'რჩეული',en:'Favorites'},
+    placeholder:{ka:'დაწერეთ თქვენი ფიქრი ან შენიშვნა...',en:'Write your thought or note...'},
+    add:{ka:'დამატება',en:'Add'},
+    noNotes:{ka:'ჯერ ჩანაწერები არ გაქვთ. დაამატეთ პირველი ან შეინახეთ სტატია.',en:'No notes yet. Add one or save an article.'},
+    noFavs:{ka:'ჯერ რჩეული სტატიები არ გაქვთ. დააჭირეთ ვარსკვლავს ბარათზე.',en:'No favorite articles yet. Tap the star on a card.'},
+    source:{ka:'წყარო',en:'Source'},
+    footer:{ka:'კონტენტი ავტომატურად ახლდება ყოველ 24 საათში',en:'Content refreshes automatically every 24 hours'},
+    saveTip:{ka:'ჩანაწერებში შენახვა',en:'Save to notes'},
+    favTip:{ka:'რჩეულებში დამატება',en:'Add to favorites'},
+    fromArticle:{ka:'სტატიიდან',en:'From article'},
+    items:{ka:'ჩანაწერი',en:'items'}
+  };
+  function t(k){return (UI[k]&&UI[k][state.lang])||'';}
+  function L(obj){return obj? (obj[state.lang]||obj.ka||obj.en||'') : '';}
+
+  // ---- elements
+  var $ = function(id){return document.getElementById(id);};
+  var catsEl=$('cats'), contentEl=$('content'), drawer=$('drawer'), overlay=$('overlay'), dbody=$('dbody');
+
+  function articleId(catId,n){return catId+'-'+n;}
+
+  // ---------- render top labels ----------
+  function renderChrome(){
+    document.documentElement.lang = state.lang;
+    $('appTitle').textContent=t('appTitle');
+    $('tagline').textContent=t('tagline');
+    $('updatedLabel').textContent=t('updated');
+    $('updatedDate').textContent=(DATA.updated&&DATA.updated[state.lang])||(DATA.updated&&DATA.updated.ka)||'—';
+    $('footerNote').textContent=t('footer');
+    $('langCode').textContent = state.lang==='ka' ? 'EN' : 'ქარ';
+    $('langBtn').title = state.lang==='ka' ? 'Switch to English' : 'ქართულზე გადართვა';
+    $('drawerTitle').textContent=t('notesTitle');
+    $('tabNotes').textContent=t('notes');
+    $('tabFavs').textContent=t('favs');
+    updateNotesCount();
+  }
+
+  // ---------- categories nav ----------
+  function renderCats(){
+    var html='<div class="chip '+(state.cat==='all'?'active':'')+'" data-cat="all">'+t('all')+'</div>';
+    DATA.categories.forEach(function(c){
+      html+='<div class="chip '+(state.cat===c.id?'active':'')+'" data-cat="'+c.id+'">'+L(c.name)+'</div>';
+    });
+    catsEl.innerHTML=html;
+    Array.prototype.forEach.call(catsEl.querySelectorAll('.chip'),function(ch){
+      ch.addEventListener('click',function(){
+        state.cat=ch.getAttribute('data-cat'); set('dk_cat',state.cat);
+        renderCats(); renderContent();
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+    });
+  }
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m];});}
+
+  // ---------- article card ----------
+  function cardHTML(cat,a){
+    var id=articleId(cat.id,a.n);
+    var isFav=state.favs.indexOf(id)>-1;
+    var isSaved=state.notes.some(function(nt){return nt.refId===id;});
+    var src=a.source?'<a class="src" href="'+esc(a.source.url)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>'+esc(a.source.name)+'</a>':'<span class="src"></span>';
+    return '<div class="card glass" data-id="'+id+'">'+
+      '<div class="top"><div class="num">'+a.n+'</div><h3>'+esc(L(a.title))+'</h3></div>'+
+      '<div class="body">'+esc(L(a.body))+'</div>'+
+      '<div class="cat-tag">'+esc(L(cat.name))+'</div>'+
+      '<div class="foot">'+src+
+        '<div class="cardbtn fav'+(isFav?' on':'')+'" data-act="fav" data-id="'+id+'" title="'+t('favTip')+'">'+
+          '<svg viewBox="0 0 24 24" fill="'+(isFav?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.3 6.2 20l1.1-6.5L2.5 8.9l6.6-1L12 2l2.9 5.9 6.6 1-4.8 4.6L17.8 20z"/></svg>'+
+        '</div>'+
+        '<div class="cardbtn save'+(isSaved?' saved':'')+'" data-act="save" data-id="'+id+'" title="'+t('saveTip')+'">'+
+          '<svg viewBox="0 0 24 24" fill="'+(isSaved?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>'+
+        '</div>'+
+      '</div></div>';
+  }
+
+  function renderContent(){
+    var cats = state.cat==='all' ? DATA.categories : DATA.categories.filter(function(c){return c.id===state.cat;});
+    var html='';
+    cats.forEach(function(c){
+      html+='<div class="group-head"><span class="bar"></span><h2>'+L(c.name)+'</h2><span class="cnt">'+c.articles.length+'</span></div>';
+      html+='<div class="grid">';
+      c.articles.forEach(function(a){html+=cardHTML(c,a);});
+      html+='</div>';
+    });
+    contentEl.innerHTML=html;
+    Array.prototype.forEach.call(contentEl.querySelectorAll('.cardbtn'),function(b){
+      b.addEventListener('click',function(e){
+        e.stopPropagation();
+        var act=b.getAttribute('data-act'), id=b.getAttribute('data-id');
+        if(act==='fav') toggleFav(id); else toggleSave(id);
+      });
+    });
+  }
+
+  // ---------- favorites ----------
+  function findArticle(id){
+    var found=null;
+    DATA.categories.forEach(function(c){c.articles.forEach(function(a){if(articleId(c.id,a.n)===id) found={cat:c,a:a};});});
+    return found;
+  }
+  function toggleFav(id){
+    var i=state.favs.indexOf(id);
+    if(i>-1) state.favs.splice(i,1); else state.favs.push(id);
+    set('dk_favs',state.favs);
+    renderContent(); if(state.tab==='favs') renderDrawerBody(); updateNotesCount();
+  }
+  function toggleSave(id){
+    var existing=state.notes.findIndex(function(nt){return nt.refId===id;});
+    if(existing>-1){ state.notes.splice(existing,1); }
+    else{
+      var f=findArticle(id); if(!f) return;
+      state.notes.unshift({id:'n'+Date.now(), refId:id, ts:Date.now(),
+        text:L(f.a.body), refTitle:L(f.a.title)});
+    }
+    set('dk_notes',state.notes);
+    renderContent(); if(state.tab==='notes') renderDrawerBody(); updateNotesCount();
+  }
+
+  function updateNotesCount(){
+    var el=$('notesCount'); var n=state.notes.length+state.favs.length;
+    el.textContent=n; el.className='count'+(n>0?' show':'');
+  }
+
+  // ---------- notes drawer ----------
+  function openDrawer(){drawer.classList.add('open');overlay.classList.add('open');renderDrawerBody();}
+  function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('open');}
+  $('notesBtn').addEventListener('click',openDrawer);
+  $('closeDrawer').addEventListener('click',closeDrawer);
+  overlay.addEventListener('click',closeDrawer);
+  $('tabNotes').addEventListener('click',function(){state.tab='notes';switchTab();});
+  $('tabFavs').addEventListener('click',function(){state.tab='favs';switchTab();});
+  function switchTab(){
+    $('tabNotes').classList.toggle('active',state.tab==='notes');
+    $('tabFavs').classList.toggle('active',state.tab==='favs');
+    renderDrawerBody();
+  }
+
+  function fmtTs(ts){
+    try{var d=new Date(ts);return d.toLocaleDateString(state.lang==='ka'?'ka-GE':'en-US',{year:'numeric',month:'short',day:'numeric'})+' · '+d.toLocaleTimeString(state.lang==='ka'?'ka-GE':'en-US',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}
+  }
+
+  function renderDrawerBody(){
+    if(state.tab==='notes') renderNotes(); else renderFavs();
+  }
+
+  function renderNotes(){
+    var html=''+
+      '<div class="note-input">'+
+        '<textarea id="noteText" placeholder="'+t('placeholder')+'"></textarea>'+
+        '<button class="btn addbtn" id="addNote">'+t('add')+'</button>'+
+      '</div>';
+    if(state.notes.length===0){
+      html+='<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 13h8M8 17h6"/></svg><div>'+t('noNotes')+'</div></div>';
+    }else{
+      state.notes.forEach(function(nt){
+        html+='<div class="note-item">'+
+          (nt.refTitle?'<span class="ref">'+t('fromArticle')+': '+esc(nt.refTitle)+'</span>':'')+
+          '<div class="txt">'+esc(nt.text)+'</div>'+
+          '<span class="ts">'+fmtTs(nt.ts)+'</span>'+
+          '<div class="del" data-del="'+nt.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>'+
+        '</div>';
+      });
+    }
+    dbody.innerHTML=html;
+    var add=$('addNote');
+    if(add) add.addEventListener('click',function(){
+      var v=$('noteText').value.trim(); if(!v)return;
+      state.notes.unshift({id:'n'+Date.now(),ts:Date.now(),text:v});
+      set('dk_notes',state.notes); renderNotes(); updateNotesCount();
+    });
+    bindDeletes('note');
+  }
+
+  function renderFavs(){
+    var html='';
+    if(state.favs.length===0){
+      html='<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.3 6.2 20l1.1-6.5L2.5 8.9l6.6-1L12 2l2.9 5.9 6.6 1-4.8 4.6L17.8 20z"/></svg><div>'+t('noFavs')+'</div></div>';
+    }else{
+      state.favs.slice().reverse().forEach(function(id){
+        var f=findArticle(id); if(!f)return;
+        html+='<div class="fav-item">'+
+          '<span class="ftag">'+esc(L(f.cat.name))+'</span>'+
+          '<div class="txt">'+esc(L(f.a.title))+'</div>'+
+          '<div class="fbody">'+esc(L(f.a.body))+'</div>'+
+          '<div class="del" data-delfav="'+id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>'+
+        '</div>';
+      });
+    }
+    dbody.innerHTML=html;
+    bindDeletes('fav');
+  }
+
+  function bindDeletes(kind){
+    Array.prototype.forEach.call(dbody.querySelectorAll('[data-del]'),function(d){
+      d.addEventListener('click',function(){
+        var id=d.getAttribute('data-del');
+        state.notes=state.notes.filter(function(n){return n.id!==id;});
+        set('dk_notes',state.notes); renderNotes(); renderContent(); updateNotesCount();
+      });
+    });
+    Array.prototype.forEach.call(dbody.querySelectorAll('[data-delfav]'),function(d){
+      d.addEventListener('click',function(){
+        toggleFav(d.getAttribute('data-delfav'));
+        renderFavs();
+      });
+    });
+  }
+
+  // ---------- language toggle ----------
+  $('langBtn').addEventListener('click',function(){
+    state.lang = state.lang==='ka' ? 'en' : 'ka';
+    set('dk_lang',state.lang);
+    renderChrome(); renderCats(); renderContent();
+    if(drawer.classList.contains('open')) renderDrawerBody();
+  });
+
+  // ---------- init ----------
+  renderChrome(); renderCats(); renderContent();
+})();
+</script>
+</body>
+</html>
